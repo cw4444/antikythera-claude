@@ -1,0 +1,45 @@
+fit: sequential, as Edmunds describes
+tooth spacing 1.27 mm; tilt 10 deg; centre guess s.d. 0.5 mm
+
+1) Perfect gears. Fraction Edmunds' method reports, by tip-picking error (median of trials)
+   gear  n    used      25um     50um     75um    100um
+   b2     64   58     0.021    0.039    0.057    0.075
+   d2    127   54     0.035    0.047    0.064    0.081
+   e3    223   40     0.020    0.038    0.056    0.076
+   e4    188   14     0.017    0.035    0.051    0.069
+   h2     15   15     0.016    0.032    0.047    0.066
+   f2     30   30     0.018    0.036    0.053    0.071
+
+2) Picking error that alone reproduces Edmunds' measured fraction, per gear
+   gear  n    used  Edmunds frac  picking error that gives it
+   b2     64   58    0.078          104 um
+   b3     32   32    0.044           60 um
+   c1     38   26    0.038           50 um
+   c2     48   23    0.115          160 um
+   d1     24    9    0.069          116 um
+   d2    127   54    0.095          119 um
+   e1     32   32    0.058           81 um
+   e2     32   32    0.041           57 um
+   e3    223   40    0.068           91 um
+   e4    188   14    0.057           86 um
+   e5     50   16    0.040           57 um
+   e6     50   19    0.053           73 um
+   f1     53   24    0.044           58 um
+   f2     30   30    0.053           75 um
+   g1     54   18    0.055           78 um
+   g2     20   18    0.031           46 um
+   h1     60   11    0.068          106 um
+   h2     15   15    0.043           67 um
+   i1     60   30    0.075           99 um
+   k1     50   26    0.099          135 um
+   k2     50   15    0.043           61 um
+   l1     38   25    0.059           81 um
+   l2     53   31    0.057           75 um
+   m1     96   38    0.080          104 um
+
+   median 79 um; middle half 61-104 um; range 46-160 um
+
+3) Szigety & Arenas' random-error jam limits, as picking error on a full-ish arc (b2, 58 of 64)
+   fraction 0.040  =    52 um of picking error
+   fraction 0.045  =    59 um of picking error
+   fraction 0.055  =    73 um of picking error

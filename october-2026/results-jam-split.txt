@@ -1,0 +1,8 @@
+
+0.5 deg systematic + random 0.040: how it's split  (100 trials each; jams/disengagements; * = fails their 1% rule)
+   setting                    b2-c1    d2-e2    l2-m1    m3-e3    e4-f1    m2-n1
+   all marking                  0/0      0/0      0/0      0/0      0/0      0/0
+   50/50 (theirs)               0/0     2/0*      0/0   100/0*    38/0*      1/0
+   all eccentric               2/0*   100/0*    48/0*   100/0*   100/7*      0/0
+   1.0 deg all marking          0/0      0/0      0/0      0/0      0/0      0/0
+   1.0 deg 50/50               7/0*   100/0*    47/0*   100/1*   100/3*     3/0*

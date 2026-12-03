@@ -1,0 +1,7 @@
+
+Random error only (their Table 4)  (100 trials each; jams/disengagements; * = fails their 1% rule)
+   setting                    b2-c1    c2-d1    d2-e2    e5-k1    k2-e6    e1-b3    b2-l1    l2-m1    m3-e3    e4-f1    f2-g1    m2-n1    n2-o1    g2-h1    h2-i1
+   random 0.000                 0/0      0/0      0/0      0/0      0/0      0/0      0/0      0/0      0/0      0/0      0/0      0/0      0/0      0/0      0/0
+   random 0.040                 0/0      0/0      0/0      0/0      0/0      0/0      0/0      0/0      0/0      0/0      0/0      0/0      0/0      0/0      0/0
+   random 0.050                 0/0      0/0      0/0      0/0      1/0      0/0      0/0      0/0      0/0      0/0      0/0      0/0      0/0      0/0     4/0*
+   random 0.060                 1/0      1/0     3/0*      1/0      0/0      0/0     2/0*      0/0    13/0*      1/0      0/0     9/0*    15/0*     4/0*    16/0*

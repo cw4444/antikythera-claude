@@ -1,0 +1,6 @@
+Edmunds' 24 gears read as pure picking error, each gear's pitch from its Freeth 2006 SI radius (200 trials)
+joint fit:       median 110 um; range 56-195; middle half 87-129
+sequential fit:  median 104 um; range 56-185; middle half 84-123
+(b2 pitch 1.52 mm) fraction 0.040 = 64 um; 0.045 = 73 um; 0.055 = 87 um
+Zero-noise floor, pitch 1.27 (fraction reported with ~no picking error):
+  sequential: d2 0.028, e3 0.005, m1 0.018, b3 0.002   joint: d2 0.000, e3 0.000, m1 0.000, b3 0.001

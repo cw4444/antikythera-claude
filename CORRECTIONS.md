@@ -1,0 +1,26 @@
+# Corrections to the October 2026 work
+
+1. **Time step too coarse.** October used 12 steps per tooth. Random 0.060, jams/100 (same random gears):
+
+   | steps | n2-o1 | h2-i1 | m2-n1 | m3-e3 |
+   |---|---|---|---|---|
+   | 12 | 16 | 11 | 5 | 7 |
+   | 24 | 19 | 18 | 10 | 15 |
+   | 48 | 24 | 22 | 17 | 23 |
+   | 96 | 27 | 25 | 20 | not run |
+
+   Not fully converged at 48. October's absolute jam counts are too low.
+2. **"3-5 times fewer jams than Table 4" was mis-stated.** Table 4 counts are out of 200; October's are out of 100. At
+   random 0.060, all 15 pairs: October 66/1500 (4.4%), Table 4 399/3000 (13.3%): about 3 times overall, varying by pair.
+   At 48 steps: 51/750 (6.8%), about 2 times. A gap remains.
+3. **"Same worst pairs" was too strong.** n2-o1: October 15/100, Table 4 4/200. Pitch does not explain it: 1.4, 1.6 and
+   1.84 mm gave n2-o1 23, 23 and 19 per 100.
+4. **0.12 mm "fails every pair (3-75%)"** should have read 2-75%, and "every pair" meant the six pairs tested.
+5. **Tooth pitch in the measurement test.** October assumed 1.27 mm. Freeth's radii give about 1.4-1.8 mm. Microns rise:
+   46-168 becomes 56-195 (joint fit); 53-73 becomes 64-87. October's headline was the joint fit; Edmunds fits in
+   sequence (now 56-185).
+6. **Untested claim.** "Adjusting centre distance would absorb much of the eccentricity" was flagged as untested. A fixed
+   shift cannot cancel a wobble; it can only give it room. See NOTES.md for a first, unresolved test.
+
+What survived the finer step, in the pairs tested: no jams from marking error; the eccentric half driving the jams;
+the difference between fixed degrees and fixed millimetres.
