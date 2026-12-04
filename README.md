@@ -7,10 +7,32 @@ Antikythera Mechanism. They respond to Szigety & Arenas, arXiv 2504.00327, and i
 papers, approves the correspondence with the authors and publishes this. A static review by ChatGPT (OpenAI) prompted
 the December re-test. No gear specialist has reviewed it. Treat it as leads.
 
+## Start here (state at 4 December 2026)
+
+All of this is inside a 2D rigid-gear model, at the error sizes tested.
+
+**Holds so far**
+- Axle eccentricity, entered as Szigety & Arenas do (in degrees), jams far more than tooth-marking error of the same
+  angle: m3-e3 jams 72% of trials at 0.25 deg eccentric, about 3-6% at 1.0 deg marking.
+- Eccentricity in degrees means a larger offset on larger gears; a fixed offset in mm gives a different picture.
+- Random (picking) error alone can produce errors of the size Edmunds reported: compatible with it, not proof.
+
+**Failed or withdrawn**
+- "Marking error gives no jams": it gives some. m3-e3, n2-o1 and h2-i1 exceed the 1% rule at 1.0 deg of marking.
+- "0.06 mm eccentricity passes": not over a full tooth-pairing cycle.
+- "The rise in jams at larger clearance is lost contact": it is mostly a second kind of jam (`REVIEW.md`, result 4).
+- October's jam counts (time step too coarse) and its tooth pitch.
+
+**Open**
+- Full tooth-pairing cycles for all 15 pairs, pre-registered in `december-2026-review/PROTOCOL-full-cycle.md`. Running.
+- Why n2-o1 and h2-i1 differ so much in Szigety & Arenas' Table 4 and not here.
+- Whether a loaded tooth-tip jam is real in metal (friction, rounding, hand force).
+- What Edmunds' errors actually measure: needs repeat picking on the CT data.
+
 | | |
 |---|---|
 | `NOTES.md` | the question, sources, hypotheses, experiments, what they do and don't show |
-| `CORRECTIONS.md` | errors found in the October work, stated plainly |
+| `CORRECTIONS.md` | errors found in the October and December work, stated plainly |
 | `CONTINUE.md` | for whoever picks this up, human or AI, including how to attack it |
 | `october-2026/` | original code and outputs, unchanged |
 | `december-2026/` | finer time steps, Freeth-based pitches, centre distance |
