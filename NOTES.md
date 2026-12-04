@@ -61,3 +61,8 @@ sequentially. Residual s.d. / pitch is the "random error". Tip noise is solved t
 - Absolute jam rates. See CORRECTIONS.md.
 - The effect of centre distance. A first run, 0.12 mm eccentric, jams/50 at G = 0.4, 0.5, 0.6: b2-c1 1, 0, 13;
   d2-e2 15, 3, 12; m2-n1 8, 4, 19. The rise at 0.6 is unexplained and may be lost contact counted as a jam.
+
+## Update, 3-4 December 2026
+Re-tested with an independent contact solver: `december-2026-review/REVIEW.md`. Read it before using the table above. In
+short: straight tooth flanks change the counts; 1 deg of marking error does cause some jams (far fewer than eccentricity);
+0.06 mm does not stay safe over longer runs; the rise at G = 0.6 is a second kind of jam, not mainly lost contact.

@@ -1,0 +1,50 @@
+static m2-n1 {'n': 6832, 'pruned!=unpruned': 0, 'tip clear, polar polygon overlaps': 42, 'tip blocked, polar polygon clear': 4, 'polar clear, straight overlaps': 0, 'polar overlaps, straight clear': 402}
+static m3-e3 {'n': 6832, 'pruned!=unpruned': 0, 'tip clear, polar polygon overlaps': 12, 'tip blocked, polar polygon clear': 5, 'polar clear, straight overlaps': 0, 'polar overlaps, straight clear': 211}
+static d2-e2 {'n': 6832, 'pruned!=unpruned': 0, 'tip clear, polar polygon overlaps': 5, 'tip blocked, polar polygon clear': 1, 'polar clear, straight overlaps': 0, 'polar overlaps, straight clear': 191}
+static n2-o1 {'n': 6832, 'pruned!=unpruned': 0, 'tip clear, polar polygon overlaps': 26, 'tip blocked, polar polygon clear': 3, 'polar clear, straight overlaps': 0, 'polar overlaps, straight clear': 460}
+marking 0.25 m3-e3 none 2 marked 5 new 3 lost 0 McNemar p 0.25
+marking 0.25 m2-n1 none 5 marked 5 new 1 lost 1 McNemar p 1.0
+marking 0.25 n2-o1 none 7 marked 8 new 3 lost 2 McNemar p 1.0
+marking 0.25 h2-i1 none 10 marked 10 new 2 lost 2 McNemar p 1.0
+marking 0.5 e5-k1 none 1 marked 0 new 0 lost 1 McNemar p 1.0
+marking 0.5 e1-b3 none 1 marked 1 new 0 lost 0 McNemar p -
+marking 0.5 l2-m1 none 1 marked 1 new 0 lost 0 McNemar p -
+marking 0.5 m3-e3 none 2 marked 7 new 5 lost 0 McNemar p 0.0625
+marking 0.5 m2-n1 none 5 marked 3 new 0 lost 2 McNemar p 0.5
+marking 0.5 n2-o1 none 7 marked 9 new 5 lost 3 McNemar p 0.7266
+marking 0.5 g2-h1 none 1 marked 1 new 0 lost 0 McNemar p -
+marking 0.5 h2-i1 none 10 marked 11 new 4 lost 3 McNemar p 1.0
+marking 1.0 e5-k1 none 1 marked 0 new 0 lost 1 McNemar p 1.0
+marking 1.0 e1-b3 none 1 marked 1 new 0 lost 0 McNemar p -
+marking 1.0 l2-m1 none 1 marked 1 new 0 lost 0 McNemar p -
+marking 1.0 m3-e3 none 2 marked 13 new 12 lost 1 McNemar p 0.0034
+marking 1.0 f2-g1 none 0 marked 1 new 1 lost 0 McNemar p 1.0
+marking 1.0 m2-n1 none 5 marked 8 new 6 lost 3 McNemar p 0.5078
+marking 1.0 n2-o1 none 7 marked 15 new 11 lost 3 McNemar p 0.0574
+marking 1.0 g2-h1 none 1 marked 1 new 0 lost 0 McNemar p -
+marking 1.0 h2-i1 none 10 marked 15 new 8 lost 3 McNemar p 0.2266
+pooled 1.0 new/lost [38, 11]
+delta.005 marking 0.0 {'m3-e3': 7, 'n2-o1': 10}
+delta.005 marking 1.0 {'m3-e3': 17, 'n2-o1': 17}
+fresh seeds n=600 marking 0.0 {'m3-e3': 6, 'n2-o1': 24}
+fresh seeds n=600 marking 0.5 {'m3-e3': 13, 'n2-o1': 24}
+fresh seeds n=600 marking 1.0 {'m3-e3': 17, 'n2-o1': 38}
+b2-c1 G 0.35 loaded 14j/0d mid-backlash 14j/0d start-jams 0 max free play/pitch 0.65
+b2-c1 G 0.4 loaded 2j/0d mid-backlash 1j/0d start-jams 0 max free play/pitch 0.71
+b2-c1 G 0.45 loaded 1j/0d mid-backlash 0j/0d start-jams 0 max free play/pitch 0.77
+b2-c1 G 0.5 loaded 5j/0d mid-backlash 0j/0d start-jams 0 max free play/pitch 0.83
+b2-c1 G 0.55 loaded 18j/0d mid-backlash 0j/0d start-jams 0 max free play/pitch 0.88
+b2-c1 G 0.6 loaded 40j/0d mid-backlash 0j/0d start-jams 0 max free play/pitch 0.94
+d2-e2 G 0.35 loaded 51j/0d mid-backlash 51j/0d start-jams 0 max free play/pitch 0.66
+d2-e2 G 0.4 loaded 8j/0d mid-backlash 8j/0d start-jams 0 max free play/pitch 0.71
+d2-e2 G 0.45 loaded 3j/0d mid-backlash 0j/0d start-jams 0 max free play/pitch 0.77
+d2-e2 G 0.5 loaded 10j/0d mid-backlash 0j/0d start-jams 0 max free play/pitch 0.83
+d2-e2 G 0.55 loaded 22j/0d mid-backlash 0j/0d start-jams 0 max free play/pitch 0.88
+d2-e2 G 0.6 loaded 40j/0d mid-backlash 0j/0d start-jams 0 max free play/pitch 0.96
+m2-n1 G 0.35 loaded 8j/0d mid-backlash 6j/0d start-jams 0 max free play/pitch 0.71
+m2-n1 G 0.4 loaded 7j/0d mid-backlash 0j/0d start-jams 0 max free play/pitch 0.77
+m2-n1 G 0.45 loaded 15j/0d mid-backlash 0j/0d start-jams 0 max free play/pitch 0.84
+m2-n1 G 0.5 loaded 27j/0d mid-backlash 0j/0d start-jams 0 max free play/pitch 0.91
+m2-n1 G 0.55 loaded 42j/0d mid-backlash 0j/0d start-jams 0 max free play/pitch 0.98
+m2-n1 G 0.6 loaded 47j/2d mid-backlash 0j/1d start-jams 0 max free play/pitch 1.0
+DONE

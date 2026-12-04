@@ -24,3 +24,15 @@
 
 What survived the finer step, in the pairs tested: no jams from marking error; the eccentric half driving the jams;
 the difference between fixed degrees and fixed millimetres.
+
+# Corrections to the December 2026 work (added 4 December)
+
+Found after a static review by ChatGPT and a new solver by Claude. Details: `december-2026-review/REVIEW.md`.
+
+1. **"No jams from marking error" is withdrawn.** It rested on 50 trials, six pairs and curved flanks. Straight flanks, 300
+   trials, 15 pairs: 28/4500 jams without and 55/4500 with 1 deg of marking; m3-e3 2 to 13. It remains much weaker than
+   eccentricity. This also replaces "what survived" above.
+2. **"0.06 mm passes" is withdrawn for long running.** m2-n1: 0/50 in one turn, 6/50 over the full tooth cycle.
+3. **Curved flanks.** Interpolating the outline in polar coordinates made teeth bulge. This raised the jam counts in the
+   eccentric rows compared here and lowered them for m2-n1 at random 0.060.
+4. **The G = 0.6 rise is not mainly lost contact.** It is jamming that occurs only when the driven gear rests on its driver.

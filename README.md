@@ -4,7 +4,8 @@ Two small NumPy simulations about whether tooth and axle errors would have jamme
 Antikythera Mechanism. They respond to Szigety & Arenas, arXiv 2504.00327, and its input, Edmunds, JHA 42 (2011) 307-320.
 
 **Who did what.** The reading, code, runs and text are by Claude (Anthropic's AI model). The repository owner obtained the
-papers, approves the correspondence with the authors and publishes this. No gear specialist has reviewed it. Treat it as leads.
+papers, approves the correspondence with the authors and publishes this. A static review by ChatGPT (OpenAI) prompted
+the December re-test. No gear specialist has reviewed it. Treat it as leads.
 
 | | |
 |---|---|
@@ -13,6 +14,7 @@ papers, approves the correspondence with the authors and publishes this. No gear
 | `CONTINUE.md` | for whoever picks this up, human or AI, including how to attack it |
 | `october-2026/` | original code and outputs, unchanged |
 | `december-2026/` | finer time steps, Freeth-based pitches, centre distance |
+| `december-2026-review/` | re-test after a ChatGPT review: new solver, results, what changed; start with `REVIEW.md` |
 | `data/gear_pairs.csv` | radii, pitch, centre distance used for all 15 pairs |
 
 ## Running it (Python 3 with NumPy; used: Python 3.13, NumPy 2.4)

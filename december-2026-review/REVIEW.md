@@ -1,0 +1,100 @@
+# Review and re-test, 3-4 December 2026
+
+ChatGPT (OpenAI) read commit 136e76e and wrote a static review: it ran no simulations. Claude (Anthropic) checked its
+points against the code and wrote and ran everything here. No gear specialist has reviewed either. Scripts and raw
+output are in this folder; October and December code and results are unchanged.
+
+## The new solver
+Same random gears as December (same seeds and generator). Instead of small time steps and an angle grid, one gear at a
+time is turned up to its first analytic vertex-edge contact. There is no tunnelling through teeth. Two tooth shapes:
+straight flanks ("straight"), and December's flanks, linear in polar coordinates, as 4-segment polylines ("curved").
+
+- **Loaded**: gear 2 is kept within delta (0.02 mm unless stated) of its driving contact, as drag would hold it.
+- **Mid**: gear 2 is put in the middle of its free play (delta = 0). Not a physical model; used as a diagnostic.
+- **Jam**: free play falls below 0.0001 mm. **Disengaged**: free play reaches a full tooth pitch.
+
+Controls: 4 error-free trials on each of 15 pairs all ran; separated gears all disengaged; zero clearance (G = 0) all jammed.
+
+Remaining limits: still 2D, rigid, frictionless, one load direction, only tips at common height. Delta is a numerical
+parameter: m2-n1, random 0.060, straight, jams/100 at delta 0.1, 0.05, 0.02, 0.01, 0.005 mm: 19, 26, 30, 31, 32. Counts
+at 0.02 are slightly low; some small counts are more sensitive (m3-e3, random 0.040: 2/300 at 0.02, 7/300 at 0.005).
+
+## Results (random error 0.040 unless stated)
+
+**1. Tooth shape matters; the tip test matters less.** Curved flanks in the new solver nearly reproduce December
+(jams/50; both loaded):
+
+| | b2-c1 | d2-e2 | l2-m1 | m3-e3 | e4-f1 | m2-n1 |
+|---|---|---|---|---|---|---|
+| ecc 0.25 deg, December | 0 | 2 | 0 | 50 | 19 | 0 |
+| ecc 0.25 deg, curved | 0 | 1 | 0 | 50 | 17 | 0 |
+| ecc 0.25 deg, straight | 0 | 0 | 0 | 36 | 14 | 0 |
+| 50/50 0.5 deg, straight | 0 | 0 | 0 | 37 | 12 | 0 |
+| ecc 0.12 mm, December | 1 | 15 | 1 | 39 | 8 | 8 |
+| ecc 0.12 mm, curved | 1 | 15 | 1 | 39 | 8 | 7 |
+| ecc 0.12 mm, straight | 0 | 7 | 0 | 17 | 6 | 2 |
+
+The curved flanks bulge outward. Straight teeth give fewer jams in these rows, but more at random 0.060 (m2-n1: 30
+straight, 16 curved, per 100; December 17 at 48 steps, 20 at 96). Random static positions (27,328): December's tip test
+passed 85 where the (8-segment) curved polygons overlapped, and blocked 13 where they did not (some may be polyline
+approximation). Its candidate pruning never changed an answer.
+
+**2. "Marking error gave no jams" does not survive.** Straight flanks, 300 trials per pair, all 15 pairs, same seeds with
+and without marking error. Random only: 28/4500. With 1.0 deg marking: 55/4500; 38 trials newly jam, 11 stop jamming.
+m3-e3 goes from 2 to 13 (exact McNemar p = 0.0034, uncorrected for 15 pairs). With the same test no other pair reaches
+p < 0.05 (n2-o1 7 to 15, p = 0.057). Fresh seeds, 600 trials (jams at 0, 0.5, 1.0 deg): m3-e3 6, 13, 17; n2-o1 24, 24, 38.
+At 0.5 deg the 300-trial runs show no clear effect (m3-e3 2 to 7, p = 0.06).
+
+What does survive: marking is a far weaker cause of jams than eccentricity entered in degrees. 1.0 deg of marking jams
+m3-e3 about 3-6% of the time; 0.25 deg of eccentricity, 72% (36/50). The eccentric half of 50/50 still
+accounts for essentially all its jams. But at 1.0 deg, m3-e3 fails the 1% rule.
+
+**3. The 1% rule fails without systematic error in some pairs.** Random only at 0.040, 300 trials: m2-n1 5, n2-o1 7,
+h2-i1 10. Their 1% rule is applied to 200 trials.
+
+**4. Clearance puzzle: two kinds of jam.** Eccentricity 0.12 mm, straight, jams/100, loaded (mid):
+
+| G | 0.35 | 0.40 | 0.45 | 0.50 | 0.55 | 0.60 |
+|---|---|---|---|---|---|---|
+| b2-c1 | 14 (14) | 2 (1) | 1 (0) | 5 (0) | 18 (0) | 40 (0) |
+| d2-e2 | 51 (51) | 8 (8) | 3 (0) | 10 (0) | 22 (0) | 40 (0) |
+| m2-n1 | 8 (6) | 7 (0) | 15 (0) | 27 (0) | 42 (0) | 47 (0) |
+
+Low clearance wedges the gears wherever gear 2 sits. High clearance jams only when gear 2 rests against its driver; in the
+middle of its free play it does not jam. The likely reading is a late tooth meeting the next tooth's tip, not directly
+observed. It is not mainly disengagement: 2/100 loaded (1/100 mid) at m2-n1, G = 0.6, none elsewhere. So December's guess
+of "lost contact counted as a jam" is not supported. The best clearance here is near 0.45 for b2-c1 and d2-e2, and
+about 0.35-0.40 for m2-n1.
+
+Not settled: whether such a jam is real in metal, where shock, friction, rounding and hand force decide.
+
+**5. One turn of the larger gear is too short a test.** Eccentricity 0.06 mm, jams/50: m2-n1 0 at one turn, 6 over its
+full 15-fold tooth-pairing cycle; m3-e3 0, then 3 at 5 turns (full cycle is 27; not run); b2-c1 0 and 0 over 19. December's
+"0.06 mm passes" is therefore withdrawn as a statement about long running. One turn was December's choice of horizon.
+
+## ChatGPT's points
+
+| Point | Verdict |
+|---|---|
+| 0/50 bounds the rate only below 5.8% | Correct. NOTES.md already said 0/50 is not proof; it did say 0.06 mm "passes" |
+| Tip test is incomplete | Correct, but a small effect here (result 1) |
+| Polar flanks are not straight | Correct and important (result 1) |
+| Pruning margin unproven | Correct as stated; no case found (27,328 positions) |
+| Driver and follower resolution coupled | Correct; avoided by the new solver |
+| December could not see disengagement | Correct (`full=False`); rare when checked (result 4) |
+| A jump-limit stop is not proof of a jam | Right to ask. With curved flanks the new solver gives nearly the same counts in result 1's rows |
+| One turn is not a full tooth cycle | Correct and important (result 5) |
+| Equal-pitch n2-o1 / h2-i1 runs must match | Correct; the two pairs are identical in that model |
+| Marking result may be a detector artefact | Partly: the conclusion weakened, the contrast with eccentricity held |
+
+It did not raise the dependence on where gear 2 sits in its backlash, which turned out to matter greatly: m2-n1 at random
+0.060, 1/100 mid against 30/100 loaded.
+
+## Not done
+n2-o1 against h2-i1 is still unexplained: 39 and 37/100 here at 0.060, against 4/200 and 66/200 in Table 4. Not run: the
+full m3-e3 and d2-e2 cycles, curved flanks for results 2, 4 and 5, marking above 1.0 deg, delta below 0.005, the picking hypothesis.
+No multiplicity-adjusted confirmation was pre-registered, so treat result 2's p-values as exploratory.
+
+## Files
+`exact_kernel.js` (solver, Node 22), `exact.py` (gear set-up, NumPy prototype), `driver.py`, `run_r2.py`, `run_r3.py` (need SciPy) and
+their `results-r2.txt`, `results-r3.txt`. `run_r1.py` was stopped part-way; `results-r1-partial.txt` is what it printed.
