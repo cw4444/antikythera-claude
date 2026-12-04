@@ -89,6 +89,43 @@ Not settled: whether such a jam is real in metal, where shock, friction, roundin
 full 15-fold tooth-pairing cycle; m3-e3 0, then 3 at 5 turns (full cycle is 27; not run); b2-c1 0 and 0 over 19. December's
 "0.06 mm passes" is therefore withdrawn as a statement about long running. One turn was December's choice of horizon.
 
+**6. Full tooth-pairing cycle, all 15 pairs (pre-registered; added 4 December).** Protocol, scripts and analysis were
+committed before the run (`PROTOCOL-full-cycle.md`, commit e445b4f). Fresh seeds 20000-20299, straight flanks, loaded,
+delta 0.02 mm, random 0.040, G = 0.4, no eccentricity. Jams/300 at 0, 0.5 and 1.0 deg of marking. The verdict follows the
+protocol: FAIL if the lower bound at 0.05/15 is above 1%, pass if the upper bound is below 1% (impossible at n = 300).
+
+| pair | cycle (turns) | 0 deg | 0.5 deg | 1.0 deg | verdict at 0 / 0.5 / 1.0 | 1.0 vs 0: new/lost, p (x15) |
+|---|---|---|---|---|---|---|
+| m3-e3 | 27 | 57 | 67 | 100 | FAIL / FAIL / FAIL | 60/17, 1.3e-5 |
+| m2-n1 | 15 | 64 | 65 | 69 | FAIL / FAIL / FAIL | 17/12, 1 |
+| l2-m1 | 53 | 5 | 7 | 23 | undecided / undecided / FAIL | 19/1, 0.0006 |
+| h2-i1 | 1 | 7 | 7 | 15 | undecided / undecided / FAIL | 12/4, 1 |
+| n2-o1 | 1 | 4 | 7 | 13 | undecided / undecided / FAIL | 12/3, 0.53 |
+| e4-f1 | 53 | 1 | 2 | 6 | undecided | 5/0, 0.94 |
+| g2-h1 | 1 | 5 | 6 | 3 | undecided | |
+| f2-g1 | 5 | 3 | 2 | 3 | undecided | |
+| b2-c1, b2-l1 | 19 | 1 | 1 | 1 | undecided | |
+| d2-e2 | 32 | 0 | 0 | 0 | undecided | |
+| c2-d1, k2-e6, e5-k1, e1-b3 | 1 | 0 | 0 | 0 | undecided | |
+
+Full output: `results-full-cycle-analysis.txt`; every trial: `results-full-cycle.jsonl`. No other outcome than ok or jam
+occurred (no disengagements).
+
+What it shows:
+- **The horizon matters more than marking error.** With random error alone, m3-e3 jams in 57/300 (19%) and m2-n1 in
+  64/300 (21%) over their full cycles. In the first turn, only 3 and 9: consistent with the one-turn runs (2/300 and
+  5/300 with other seeds). Median jam at turn 9.6 for m3-e3, 3.0 for m2-n1. For l2-m1 the five jams came at turns 7-33.
+- **Marking error adds jams in some pairs.** 1.0 deg against none: m3-e3 (60 new, 17 lost, p = 1.3e-5 after x15) and
+  l2-m1 (19 new, 1 lost, p = 0.0006). Elsewhere no significant change after the correction. 0.5 deg changes no pair significantly.
+- **No pair can pass at n = 300**: an upper bound below 1% at 0.05/15 needs about 830 jam-free trials. Zero in 300 here
+  for c2-d1, d2-e2, e5-k1, k2-e6, e1-b3 at all three levels.
+
+Interpretation, with care. Each trial is one virtually manufactured pair. A fixed random error of 0.040 means that some
+tooth pairings are bad, and a long enough run meets them. If Szigety & Arenas' 0.040 limit was set on runs shorter
+than a full cycle, it may be too generous for m3-e3 and m2-n1. I have not checked their horizon, and this is still a 2D,
+rigid, loaded model: a hand-cranked mechanism might push through, or back off from, a tip jam. Their 1% rule may also
+not be meant per full cycle.
+
 ## ChatGPT's points
 
 | Point | Verdict |
@@ -108,8 +145,7 @@ It did not raise the dependence on where gear 2 sits in its backlash, which turn
 0.060, 1/100 mid against 30/100 loaded.
 
 ## Not done
-n2-o1 against h2-i1 is still unexplained: 39 and 37/100 here at 0.060, against 4/200 and 66/200 in Table 4. Not run: the
-full m3-e3 and d2-e2 cycles, curved flanks for results 2, 4 and 5, marking above 1.0 deg, delta below 0.005, the picking hypothesis.
+n2-o1 against h2-i1 is still unexplained: 39 and 37/100 here at 0.060, against 4/200 and 66/200 in Table 4. Not run: curved flanks for results 2, 4 and 5, marking above 1.0 deg, delta below 0.005, the picking hypothesis.
 No multiplicity-adjusted confirmation was pre-registered, so treat result 2's p-values as exploratory.
 
 ## Files

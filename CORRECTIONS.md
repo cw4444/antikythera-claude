@@ -36,3 +36,6 @@ Found after a static review by ChatGPT and a new solver by Claude. Details: `dec
 3. **Curved flanks.** Interpolating the outline in polar coordinates made teeth bulge. This raised the jam counts in the
    eccentric rows compared here and lowered them for m2-n1 at random 0.060.
 4. **The G = 0.6 rise is not mainly lost contact.** It is jamming that occurs only when the driven gear rests on its driver.
+5. **One turn of the larger gear understates jams badly for some pairs** (added 4 December, pre-registered run). Over
+   the full tooth cycle, random 0.040 alone: m3-e3 57/300, m2-n1 64/300, against 2-3 and 5-9 in one turn. Every
+   jam count in October and December, and in REVIEW.md results 1-4, is for one turn. See REVIEW.md, result 6.
