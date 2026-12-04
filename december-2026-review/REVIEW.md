@@ -47,10 +47,27 @@ At 0.5 deg the 300-trial runs show no clear effect (m3-e3 2 to 7, p = 0.06).
 
 What does survive: marking is a far weaker cause of jams than eccentricity entered in degrees. 1.0 deg of marking jams
 m3-e3 about 3-6% of the time; 0.25 deg of eccentricity, 72% (36/50). The eccentric half of 50/50 still
-accounts for essentially all its jams. But at 1.0 deg, m3-e3 fails the 1% rule.
+accounts for essentially all its jams. But at 1.0 deg, four pairs fail the 1% rule (result 3).
 
-**3. The 1% rule fails without systematic error in some pairs.** Random only at 0.040, 300 trials: m2-n1 5, n2-o1 7,
-h2-i1 10. Their 1% rule is applied to 200 trials.
+**3. Pair by pair (added 4 December).** The pooled 55/4500 (1.2%) hides the spread: 11 pairs have 0-1 jams, and four
+carry 51 of the 55. Straight flanks, random 0.040, jams/300, with exact (Clopper-Pearson) bounds on the rate. "Lower,
+15 pairs" is the one-sided lower bound at 0.05/15 (Bonferroni), so it holds for all 15 pairs at once:
+
+| pair | random only | 95% lower | lower, 15 pairs | + 1.0 deg marking | 95% lower | lower, 15 pairs |
+|---|---|---|---|---|---|---|
+| m3-e3 | 2 (0.7%) | 0.12% | | 13 (4.3%) | 2.58% | **1.79%** |
+| n2-o1 | 7 (2.3%) | 1.10% | 0.63% | 15 (5.0%) | 3.11% | **2.22%** |
+| h2-i1 | 10 (3.3%) | 1.82% | **1.18%** | 15 (5.0%) | 3.11% | **2.22%** |
+| m2-n1 | 5 (1.7%) | 0.66% | 0.33% | 8 (2.7%) | 1.33% | 0.81% |
+| other 11 | 0-1 each | | | 0-1 each | | |
+
+Lower bounds are only filled in where they could be relevant. With 0 jams in 300, the 95% upper bound is 0.99%, so pairs with no
+jams pass the 1% rule at this n; with 1 it is 1.57%, so those pairs are not shown to pass.
+
+Read with care: with random error alone, h2-i1 already exceeds 1% (and n2-o1 does unless the 15-pair adjustment is applied),
+so those failures are not caused by marking error. Delta = 0.02 mm undercounts slightly (section above), and these are one
+turn of the larger gear, which result 5 shows is too short. The small 15-tooth pinions (m2, n2, h2) and m3-e3 are where
+the trouble is. Their 1% rule is applied to 200 trials.
 
 **4. Clearance puzzle: two kinds of jam.** Eccentricity 0.12 mm, straight, jams/100, loaded (mid):
 
