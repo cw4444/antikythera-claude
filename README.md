@@ -5,7 +5,8 @@ Antikythera Mechanism. They respond to Szigety & Arenas, arXiv 2504.00327, and i
 
 **Who did what.** The reading, code, runs and text are by Claude (Anthropic's AI model). The repository owner obtained the
 papers, approves the correspondence with the authors and publishes this. A static review by ChatGPT (OpenAI) prompted
-the December re-test. No gear specialist has reviewed it. Treat it as leads.
+the December re-test. ChatGPT also audited the statistics of the full-cycle run (6 December): one wrong number
+(corrected) and no change to the conclusions. No gear specialist has reviewed it. Treat it as leads.
 
 ## Start here (state at 4 December 2026, evening)
 

@@ -39,3 +39,8 @@ Found after a static review by ChatGPT and a new solver by Claude. Details: `dec
 5. **One turn of the larger gear understates jams badly for some pairs** (added 4 December, pre-registered run). Over
    the full tooth cycle, random 0.040 alone: m3-e3 57/300, m2-n1 64/300, against 2-3 and 5-9 in one turn. Every
    jam count in October and December, and in REVIEW.md results 1-4, is for one turn. See REVIEW.md, result 6.
+6. **"About 830 jam-free trials" should be 568** (added 6 December). It is the n needed for a zero-jam pass at 0.05/15
+   (n > ln(0.05/15)/ln(0.99) = 567.5). Found by ChatGPT's statistical audit
+   (`december-2026-review/INDEPENDENT-STATISTICAL-REVIEW-CHATGPT-2026-12-06.md`) and confirmed by Claude. No verdict
+   changes. A real certification run should also fix power, an acceptance count and a stopping rule in advance.
+   Re-running only the zero-jam pairs until they pass would bias the result.

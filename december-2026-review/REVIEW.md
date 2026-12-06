@@ -111,13 +111,21 @@ protocol: FAIL if the lower bound at 0.05/15 is above 1%, pass if the upper boun
 Full output: `results-full-cycle-analysis.txt`; every trial: `results-full-cycle.jsonl`. No other outcome than ok or jam
 occurred (no disengagements).
 
+The x15 correction covers one marking level (or one contrast) at a time, not the whole experiment at once. Undecided is
+not a pass, and a non-significant contrast does not show that marking has no effect. ChatGPT's audit
+(`INDEPENDENT-STATISTICAL-REVIEW-CHATGPT-2026-12-06.md`) checked the raw data and recomputed every number here. Its
+stricter, post-hoc checks (correcting across 30 contrasts, or 45 or 90 bounds) change no verdict and leave both
+significant pairs significant.
+
 What it shows:
-- **The horizon matters more than marking error.** With random error alone, m3-e3 jams in 57/300 (19%) and m2-n1 in
+- **For m3-e3 and m2-n1, the horizon matters more than marking error** (a description of these pairs, not a general
+  ranking). With random error alone, m3-e3 jams in 57/300 (19%) and m2-n1 in
   64/300 (21%) over their full cycles. In the first turn, only 3 and 9: consistent with the one-turn runs (2/300 and
   5/300 with other seeds). Median jam at turn 9.6 for m3-e3, 3.0 for m2-n1. For l2-m1 the five jams came at turns 7-33.
 - **Marking error adds jams in some pairs.** 1.0 deg against none: m3-e3 (60 new, 17 lost, p = 1.3e-5 after x15) and
   l2-m1 (19 new, 1 lost, p = 0.0006). Elsewhere no significant change after the correction. 0.5 deg changes no pair significantly.
-- **No pair can pass at n = 300**: an upper bound below 1% at 0.05/15 needs about 830 jam-free trials. Zero in 300 here
+- **No pair can pass at n = 300**: an upper bound below 1% at 0.05/15 needs 568 jam-free trials (corrected 6 December;
+  this first said "about 830", which was wrong; found by ChatGPT's audit, see CORRECTIONS.md). Zero in 300 here
   for c2-d1, d2-e2, e5-k1, k2-e6, e1-b3 at all three levels.
 
 Interpretation, with care. Each trial is one virtually manufactured pair. A fixed random error of 0.040 means that some
